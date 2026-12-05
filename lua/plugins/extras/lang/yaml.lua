@@ -6,7 +6,7 @@ local conf = {
   parsers = { -- nvim-treesitter: language parsers
     "yaml",
   },
-  cmdtools = { -- mason.nvim: cmdline tools for LSP servers, DAP servers, formatters and linters
+  cmdtools = { -- mason.nvim: cmdline tools for LSP servers, formatters and linters
     "yaml-language-server",
     "yamllint",
   },

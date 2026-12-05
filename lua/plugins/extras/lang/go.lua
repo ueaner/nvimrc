@@ -13,13 +13,12 @@ local conf = {
 
 if vim.fn.executable("go") == 1 then
   conf = vim.tbl_extend("force", conf, {
-    cmdtools = { -- mason.nvim: cmdline tools for LSP servers, DAP servers, formatters and linters
+    cmdtools = { -- mason.nvim: cmdline tools for LSP servers, formatters and linters
       "gopls",
       "goimports",
       "gofumpt",
       "golangci-lint",
       "golangci-lint-langserver", -- Wraps golangci-lint as a language server
-      "delve",
       --"staticcheck",
     },
     lsp = {
@@ -55,17 +54,6 @@ if vim.fn.executable("go") == 1 then
       },
     },
     formatters = { "goimports", "gofumpt" }, -- conform.nvim: formatters
-    dap = { -- nvim-dap: language specific extensions
-      { "leoluz/nvim-dap-go" },
-    },
-    test = { -- neotest: language specific adapters
-      "nvim-neotest/neotest-go",
-      adapters = {
-        ["neotest-go"] = {
-          args = { "-count=1", "-timeout=60s", "-race", "-cover" },
-        },
-      },
-    },
   })
 end
 

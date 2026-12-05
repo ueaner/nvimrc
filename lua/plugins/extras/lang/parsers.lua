@@ -1,9 +1,7 @@
-vim.filetype.add({ pattern = { ["${XDG_CONFIG_HOME}/pnpm/rc"] = "npmrc" } })
+-- pnpm rc uses the same ini format as .npmrc (built-in: .npmrc -> dosini)
+vim.filetype.add({ pattern = { ["${XDG_CONFIG_HOME}/pnpm/rc"] = "dosini" } })
 
 return {
-  -- npmrc, npm-debug-log syntax
-  { "rhysd/npm-filetypes.vim" },
-
   {
     "nvim-treesitter/nvim-treesitter",
     -- Use a function to append: a plain table would replace the whole list during opts merge.

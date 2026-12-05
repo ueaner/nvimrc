@@ -42,33 +42,30 @@ See [keymaps.md](docs/keymaps.md).
 
 ## ✨ Features
 
+A minimal setup focused on **reading code and light editing** (no in-editor testing/debugging).
+See [docs/plugins.md](docs/plugins.md) for the full plugin list and maintenance status.
+
 - [LazyVim] for Neovim setup powered by [💤 lazy.nvim] plugin management
 - Package management with [mason.nvim]
 - Syntax Highlighting with [Treesitter]
 - Language Server Protocol with [Native LSP]
-- Debug Adapter Protocol with [nvim-dap]
-- Tests with [neotest]
 - Formatting with [conform.nvim]
 - Linting with [nvim-lint]
-- Code Action previews with [actions-preview.nvim]
-- Auto Completion with [nvim-cmp]
-- Snippets with [nvim-snippets] and [friendly-snippets]
-- Fuzzy Finding with [telescope.nvim]
-- File Explorer with [neo-tree.nvim]
-- Code Outline with [aerial.nvim] and [outline.nvim]
+- Auto Completion with [blink.cmp]
+- Snippets with [friendly-snippets]
+- Fuzzy Finding and Code Action previews with [fzf-lua]
+- Find and Replace with [grug-far.nvim]
+- File Explorer with [neo-tree.nvim] and [oil.nvim]
+- Code Outline and breadcrumbs with [aerial.nvim]
 - Live prompt for keymaps with [which-key.nvim]
-- Quickly Jump with [flash.nvim] and [nvim-treehopper]
-- Colorscheme with [tokyonight.nvim] and [catppuccin]
-- Statusline with [lualine.nvim]
-- Tabline with [bufferline.nvim]
-- Floating Winbar with [incline.nvim]
-- Scrollbar with [satellite.nvim]
+- Quickly Jump with [flash.nvim]
+- Colorscheme with [tokyonight.nvim]
+- Statusline and buffer line with [lualine.nvim]
 - Indent guides with [indent-blankline.nvim]
 - Git integration with [gitsigns.nvim]
-- Terminal with [nvterm]
-- Database Explorer with [vim-dadbod]
+- Notifications, input, terminal and zen mode with [snacks.nvim]
+- Markdown rendering with [render-markdown.nvim]
 - Http Client with [kulala.nvim]
-- gRPC Client with [grpc-nvim]
 - icons with [mini.icons] and [vscode-codicons]
 
 Supported Programming Languages:
@@ -97,16 +94,16 @@ lua
 │   ├── editor          -- Editor Features
 │   ├── coding          -- Coding Features
 │   ├── lsp.lua
-│   ├── dap.lua
-│   ├── test.lua
+│   ├── formatting.lua
+│   ├── linting.lua
 │   ├── treesitter.lua
 │   └── extras
 │       ├── langspec.lua -- language spec generator
 │       ├── tools
-│       │   ├── database.lua
-│       │   ├── plantuml.lua
-│       │   ├── rest.lua
-│       │   └── ...
+│       │   ├── colorizer.lua
+│       │   ├── preview.lua  -- render-markdown
+│       │   ├── rest.lua     -- kulala
+│       │   └── vidir.lua    -- oil
 │       └── lang         -- language specific extension modules
 │           ├── yaml.lua
 │           ├── python.lua
@@ -117,43 +114,34 @@ lua
 
 Contents of ui, editor and coding directories:
 
-- `UI Appearance`: statusline, tabline, winbar, scrollbar, indent, icons, notify, messages, cmdline, popupmenu, etc.
-- `Editor Features`: which-key, fuzzy finder, file explorer, outline, jump, git signs, todo comments, auto-resize windows, etc.
-- `Coding Features`: auto completion, snippets, comments, refactoring, auto pairs, etc.
+- `UI Appearance`: colorscheme, statusline, indent, icons, snacks (notifier, input, scroll, words), etc.
+- `Editor Features`: which-key, fuzzy finder, find and replace, file explorer, outline, jump, git signs, etc.
+- `Coding Features`: auto completion, snippets, comments, etc.
 
 [LazyVim]: https://github.com/LazyVim/LazyVim/tree/7a36e2989c3d62e8dbaf4036f5c4551929c565a5
 [💤 lazy.nvim]: https://github.com/folke/lazy.nvim
 [mason.nvim]: https://github.com/mason-org/mason.nvim
 [Treesitter]: https://github.com/nvim-treesitter/nvim-treesitter
 [Native LSP]: https://github.com/neovim/nvim-lspconfig
-[nvim-dap]: https://github.com/mfussenegger/nvim-dap
-[neotest]: https://github.com/nvim-neotest/neotest
-[actions-preview.nvim]: https://github.com/aznhe21/actions-preview.nvim
 [conform.nvim]: https://github.com/stevearc/conform.nvim
 [nvim-lint]: https://github.com/mfussenegger/nvim-lint
-[nvim-cmp]: https://github.com/hrsh7th/nvim-cmp
-[nvim-snippets]: https://github.com/garymjr/nvim-snippets
+[blink.cmp]: https://github.com/saghen/blink.cmp
 [friendly-snippets]: https://github.com/rafamadriz/friendly-snippets
-[telescope.nvim]: https://github.com/nvim-telescope/telescope.nvim
+[fzf-lua]: https://github.com/ibhagwan/fzf-lua
+[grug-far.nvim]: https://github.com/MagicDuck/grug-far.nvim
 [neo-tree.nvim]: https://github.com/nvim-neo-tree/neo-tree.nvim
+[oil.nvim]: https://github.com/stevearc/oil.nvim
 [aerial.nvim]: https://github.com/stevearc/aerial.nvim
-[outline.nvim]: https://github.com/hedyhli/outline.nvim
 [gitsigns.nvim]: https://github.com/lewis6991/gitsigns.nvim
-[nvterm]: https://github.com/NvChad/nvterm
 [which-key.nvim]: https://github.com/folke/which-key.nvim
 [flash.nvim]: https://github.com/folke/flash.nvim
-[nvim-treehopper]: https://github.com/mfussenegger/nvim-treehopper
-[tokyonight.nvim]: https://github.com/folke/flash.nvim
-[catppuccin]: https://github.com/folke/flash.nvim
+[tokyonight.nvim]: https://github.com/folke/tokyonight.nvim
 [lualine.nvim]: https://github.com/nvim-lualine/lualine.nvim
-[bufferline.nvim]: https://github.com/akinsho/bufferline.nvim
-[incline.nvim]: https://github.com/b0o/incline.nvim
-[satellite.nvim]: https://github.com/lewis6991/satellite.nvim
 [indent-blankline.nvim]: https://github.com/lukas-reineke/indent-blankline.nvim
-[vim-dadbod]: https://github.com/tpope/vim-dadbod
-[kulala.nvim]: https://github.com/mistweaverco/kulala.nvim
-[grpc-nvim]: https://github.com/hudclark/grpc-nvim
-[mini.icons]: https://github.com/echasnovski/mini.icons
+[snacks.nvim]: https://github.com/folke/snacks.nvim
+[render-markdown.nvim]: https://github.com/MeanderingProgrammer/render-markdown.nvim
+[kulala.nvim]: https://github.com/dont-be-evil-company/kulala.nvim
+[mini.icons]: https://github.com/nvim-mini/mini.icons
 [vscode-codicons]: https://github.com/microsoft/vscode-codicons/blob/main/dist/codicon.csv
 [Go]: lua/plugins/extras/lang/go.lua
 [Rust]: lua/plugins/extras/lang/rust.lua

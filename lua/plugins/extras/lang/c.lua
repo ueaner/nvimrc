@@ -8,7 +8,7 @@ local conf = {
     "cpp",
     "proto",
   },
-  cmdtools = { -- mason.nvim: cmdline tools for LSP servers, DAP servers, formatters and linters
+  cmdtools = { -- mason.nvim: cmdline tools for LSP servers, formatters and linters
     "clangd",
     "clang-format",
   },

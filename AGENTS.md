@@ -2,6 +2,8 @@
 
 This is a personal Neovim configuration (not a plugin), heavily inspired by [LazyVim](https://github.com/LazyVim/LazyVim), managed with [lazy.nvim](https://github.com/folke/lazy.nvim). It targets Neovim nightly/latest.
 
+Scope: a **minimal** setup for reading code and light editing (32 plugins). In-editor testing/debugging (nvim-dap, neotest, overseer, REPL) was intentionally removed — do not re-add it. Prefer Neovim built-ins or already-enabled `snacks.nvim` modules over new plugins, and check maintenance status before adding one. `docs/plugins.md` is the authoritative plugin list (function + maintenance status + what replaced what); keep it in sync when adding/removing plugins.
+
 ## Project Type and Architecture
 
 - **Language**: Lua (with a small amount of Vimscript in `plugin/` and `ftdetect/`).
@@ -15,10 +17,10 @@ This is a personal Neovim configuration (not a plugin), heavily inspired by [Laz
 
 ## Essential Commands
 
-- **Run / test config**: `nvim` (normal start), `nvim --headless +qa` (sanity check for startup errors), and `find lua -name '*.lua' -print0 | xargs -0 -n1 luac -p` (Lua syntax check).
+- **Run / test config**: `nvim` (normal start), `nvim --headless +qa` (sanity check for startup errors), and `find lua -name '*.lua' -print0 | xargs -0 -n1 luac -p` (Lua syntax check; `luac` may not be installed — `loadfile()` via `nvim -l` works too).
 - **Check health**: `:checkhealth` inside Neovim; use `:checkhealth nvim-treesitter` for Tree-sitter-specific validation.
 - **Format Lua**: `stylua .` (uses `stylua.toml`; stylua itself may need to be installed separately — it is referenced as the Lua formatter but is not guaranteed to be on `$PATH` or in Mason here).
-- **Inspect plugin state**: `:Lazy`, `:Mason`, `:LspInfo`, `:ConformInfo`, completion status commands when provided by the active completion plugin.
+- **Inspect plugin state**: `:Lazy`, `:Mason`, `:LspInfo`, `:ConformInfo`, `:BlinkCmp status`, `:FzfLua`.
 - **Tree-sitter maintenance**: `:Lazy update nvim-treesitter`, `:TSUpdate`, and `:TSInstall! <lang>` (force reinstall parser + queries).
 - **No Makefile / package.json / CI**: This is a dotfile-style repo. There are no automated test suites; correctness is validated by starting Neovim and running `:checkhealth`.
 
@@ -48,7 +50,8 @@ Important submodules:
 Plugin files return a list of lazy.nvim specs. Important patterns:
 
 - `lua/plugins/ui/`, `lua/plugins/editor/`, `lua/plugins/coding/`, and `lua/plugins/extras/` are directories imported recursively by lazy.nvim because `lazy.setup` imports `plugins`, `plugins.ui`, `plugins.editor`, `plugins.coding`, `plugins.extras.tools`, and `plugins.extras.lang`.
-- The top-level README file tree may lag behind the actual layout: `ui.lua`, `editor.lua`, and `coding.lua` have been split into `ui/`, `editor/`, and `coding/` directories.
+- Core plugin choices: completion `blink.cmp`, fuzzy finder `fzf-lua` (also registered as `vim.ui.select`), find/replace `grug-far.nvim`, outline + lualine breadcrumbs `aerial.nvim`, indent guides `indent-blankline.nvim` (`snacks.indent` is disabled on purpose). `vim.ui.input`, notifications, terminal (`Snacks.terminal`) and zen mode (`Snacks.zen`) come from `snacks.nvim`.
+- LSP capabilities for completion are merged in `lua/plugins/lsp.lua` via `require("blink.cmp").get_lsp_capabilities()`.
 - Many specs rely on `Snacks` from `folke/snacks.nvim` (e.g. `Snacks.keymap.set`, `Snacks.rename.on_rename_file`). `snacks.nvim` is loaded eagerly in `lazy.lua`.
 - `LazyUtil` is a global alias for `lazy.core.util`, set in `lua/config/lazy.lua`.
 
@@ -65,20 +68,18 @@ local conf = {
   lsp = { servers = { gopls = { ... } } },
   formatters = { "gofumpt" },      -- string[] or table<string, conform.FormatterUnit[]>
   linters = { ... },               -- string[] or table<string, string[]>
-  dap = { { "leoluz/nvim-dap-go" } },
-  test = { "nvim-neotest/neotest-go", adapters = { ... } },
 }
 return generator:generate(conf)
 ```
 
-`generate()` produces lazy.nvim specs that extend `nvim-treesitter`, `mason.nvim`, `nvim-lspconfig`, `conform.nvim`, `nvim-lint`, `nvim-dap`, and `neotest`. Prefer this generator when adding a new language.
+`generate()` produces lazy.nvim specs that extend `nvim-treesitter`, `mason.nvim`, `nvim-lspconfig`, `conform.nvim`, and `nvim-lint`. Prefer this generator when adding a new language.
 
-Note: the generator does not automatically check host runtimes. Existing language modules often guard `cmdtools` and related LSP/DAP/test setup behind runtime checks (e.g. `if vim.fn.executable("go") == 1`) so Mason does not install tools for languages unavailable on the host.
+Note: the generator does not automatically check host runtimes. Existing language modules often guard `cmdtools` and related LSP setup behind runtime checks (e.g. `if vim.fn.executable("go") == 1`) so Mason does not install tools for languages unavailable on the host.
 
 ### Keymaps
 
 - Leader is `,` (`vim.g.mapleader = ","`).
-- Plugin-specific keymaps are centralized in `lua/config/keymaps/keys.lua` as a table keyed by plugin name, e.g. `keys["nvim-dap"] = { ... }`.
+- Plugin-specific keymaps are centralized in `lua/config/keymaps/keys.lua` as a table keyed by plugin name, e.g. `keys["fzf-lua"] = { ... }`.
 - `U.lazier.lazy_plugin_keymaps(U.config.keys)` attaches these keys to the matching lazy.nvim plugin specs on the `LazyPlugins` autocmd. This lets keymaps live in one file while still being lazy-loaded with their plugin.
 - Some keymaps use `has = "declaration"` or `has = "codeAction"` to enable only when the LSP server advertises that method; these are resolved by `U.lsp.set_keymaps`.
 - General/editing keymaps are in `lua/config/keymaps/` (loaded by `init.lua`).
@@ -105,7 +106,7 @@ Note: the generator does not automatically check host runtimes. Existing languag
 - `lua/plugins/lsp.lua` sets `vim.lsp.config("*", opts.servers["*"])` for defaults and configures per-server entries.
 - Mason installs servers; `mason-lspconfig` mapping is used to decide which servers to auto-configure.
 - Inlay hints are enabled globally (`opts.inlay_hints.enabled = true`) except for `vue`.
-- `inc-rename.nvim` provides the `:Rename` command.
+- Rename uses the built-in `vim.lsp.buf.rename` (`grn` / `<leader>cn`); code actions use built-in `gra` or `ga` (fzf-lua preview).
 
 ### Treesitter
 
@@ -130,7 +131,7 @@ Note: the generator does not automatically check host runtimes. Existing languag
 
 2. **Do not use `lspconfig.setup`**: Server configuration is done through `opts.servers` in plugin specs and applied via `vim.lsp.config()`.
 
-3. **Lazy loading keymaps**: If you add keymaps for a plugin in `lua/config/keymaps/keys.lua`, the plugin name in the table key must exactly match the lazy.nvim plugin spec name (e.g. `"nvim-dap"`, not `"dap"`). Otherwise the keys won't be attached and the keymap will silently not lazy-load.
+3. **Lazy loading keymaps**: If you add keymaps for a plugin in `lua/config/keymaps/keys.lua`, the plugin name in the table key must exactly match the lazy.nvim plugin spec name (e.g. `"grug-far.nvim"`, not `"grug-far"`). Otherwise the keys won't be attached and the keymap will silently not lazy-load.
 
 4. **Adding a new language**: Use `lua/plugins/extras/lang/example.lua` as a template and the `LangSpec` generator. Do not manually create separate specs for treesitter/mason/lsp/conform/lint unless the generator cannot express what you need.
 
@@ -138,9 +139,11 @@ Note: the generator does not automatically check host runtimes. Existing languag
 
 6. **Global state**: `_G.dump`, `_G.is_debug`, `_G.U`, `_G.LazyUtil`, and the `Snacks` global are intentionally set. Avoid shadowing them.
 
-7. **No tests**: There are no unit tests. Validate changes by starting Neovim, opening a relevant filetype, and exercising the feature (`:LspInfo`, `:LazyFormat`, `:Neotest`, etc.).
+7. **No tests**: There are no unit tests. Validate changes by starting Neovim, opening a relevant filetype, and exercising the feature (`:LspInfo`, `:LazyFormat`, `:FzfLua`, etc.).
 
-8. **External tool proxy**: `lua/plugins/lsp.lua` still supports `GITHUB_PROXY` for Mason/LSP server downloads. Tree-sitter parser/query downloads no longer use the old `GITHUB_PROXY` parser URL patch; configure `HTTPS_PROXY`, `ALL_PROXY`, curl, or Git proxy settings instead.
+8. **No top-level `require` of plugin modules in spec files**: spec files are executed while lazy.nvim parses specs. A top-level `require("lspconfig.util")` (or any lazy plugin's module) makes lazy mark that plugin `rtp_loaded` and load it at startup, along with its dependencies. Put such requires inside `opts`/`config`/callbacks. Also, `root_dir` for `vim.lsp.config` takes `(bufnr, on_dir)`; the old `lspconfig.util.root_pattern()` return value does not fit that signature. To check what loads at startup, wrap `require("lazy.core.loader")._load` and print the reason for each load.
+
+9. **External tool proxy**: `lua/plugins/lsp.lua` still supports `GITHUB_PROXY` for Mason/LSP server downloads. Tree-sitter parser/query downloads no longer use the old `GITHUB_PROXY` parser URL patch; configure `HTTPS_PROXY`, `ALL_PROXY`, curl, or Git proxy settings instead.
 
 ## When Modifying Code
 

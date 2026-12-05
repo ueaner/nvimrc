@@ -12,7 +12,7 @@ return {
     end,
   },
 
-  -- cmdline tools for LSP servers, DAP servers, formatters and linters
+  -- cmdline tools for LSP servers, formatters and linters
   {
     "mason-org/mason.nvim",
     opts = function(_, opts)
@@ -107,69 +107,6 @@ return {
     },
   },
 
-  -- setup DAP
-  {
-    "jbyuki/one-small-step-for-vimkind",
-    init = function()
-      U.on_ft("go", function(event)
-        -- stylua: ignore start
-        vim.keymap.set("n", "<leader>dt", function() require("dap-go").debug_test() end, { desc = "debug test", buffer = event.buf })
-        vim.keymap.set("n", "<leader>dT", function() require("dap-go").debug_last_test() end, { desc = "debug last test", buffer = event.buf })
-        -- stylua: ignore end
-      end)
-    end,
-    config = function()
-      local dap = require("dap")
-      dap.adapters.nlua = function(callback, conf)
-        local adapter = {
-          type = "server",
-          host = conf.host or "127.0.0.1",
-          port = conf.port or 8086,
-        }
-        if conf.start_neovim then
-          local dap_run = dap.run
-          dap.run = function(c)
-            adapter.port = c.port
-            adapter.host = c.host
-          end
-          require("osv").run_this()
-          dap.run = dap_run
-        end
-        callback(adapter)
-      end
-      dap.configurations.lua = {
-        {
-          type = "nlua",
-          request = "attach",
-          name = "Run this file",
-          start_neovim = {},
-        },
-        -- Listening port waiting for client attach:
-        -- require("osv").launch({ port = 8086 })
-        {
-          type = "nlua",
-          request = "attach",
-          name = "Attach to running Neovim instance (port = 8086)",
-          port = 8086,
-        },
-      }
-    end,
-  },
-
-  -- setup neotest adapter
-  {
-    "nvim-neotest/neotest",
-    optional = true,
-    dependencies = {
-      "nvim-neotest/neotest-plenary",
-    },
-    opts = {
-      adapters = {
-        ["neotest-plenary"] = {},
-      },
-    },
-  },
-
   {
     "folke/lazydev.nvim",
     ft = "lua",
@@ -184,11 +121,23 @@ return {
     },
   },
 
-  -- Add lazydev source to cmp
+  -- Add lazydev source to blink.cmp
   {
-    "hrsh7th/nvim-cmp",
-    opts = function(_, opts)
-      table.insert(opts.sources, { name = "lazydev", group_index = 0 })
-    end,
+    "saghen/blink.cmp",
+    optional = true,
+    opts = {
+      sources = {
+        per_filetype = {
+          lua = { inherit_defaults = true, "lazydev" },
+        },
+        providers = {
+          lazydev = {
+            name = "LazyDev",
+            module = "lazydev.integrations.blink",
+            score_offset = 100, -- show at a higher priority than lsp
+          },
+        },
+      },
+    },
   },
 }

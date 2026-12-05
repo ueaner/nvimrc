@@ -31,26 +31,10 @@ return {
             },
             { "filetype", icon_only = true, separator = "", padding = { left = 1, right = 0 } },
             { "filename", path = 1 },
+            -- breadcrumbs: current code context
+            { "aerial", sep = " ", depth = 5, dense = false, colored = true },
           },
           lualine_x = {
-            -- stylua: ignore
-            {
-              function() return require("noice").api.status.command.get() end,
-              cond = function() return package.loaded["noice"] and require("noice").api.status.command.has() end,
-              color = { fg = U.ui.fg("Statement") },
-            },
-            -- stylua: ignore
-            {
-              function() return require("noice").api.status.mode.get() end,
-              cond = function() return package.loaded["noice"] and require("noice").api.status.mode.has() end,
-              color = { fg = U.ui.fg("Constant") },
-            },
-            -- stylua: ignore
-            {
-              function() return icons.general.debugging .. "  " .. require("dap").status() end,
-              cond = function () return package.loaded["dap"] and require("dap").status() ~= "" end,
-              color = { fg = U.ui.fg("Debug") },
-            },
             {
               require("lazy.status").updates,
               cond = require("lazy.status").has_updates,
@@ -89,9 +73,31 @@ return {
             end,
           },
         },
+        -- buffer line (replaces bufferline.nvim)
+        tabline = {
+          lualine_a = {
+            {
+              "buffers",
+              mode = 2, -- buffer name + buffer index (use `:LualineBuffersJump <n>` / `<leader>b<n>`)
+              max_length = function()
+                return vim.o.columns - 10
+              end,
+              symbols = { modified = " ●", alternate_file = "", directory = "" },
+              filetype_names = {
+                ["neo-tree"] = "Neo-tree",
+                aerial = "Outline",
+                fzf = "FzfLua",
+                lazy = "Lazy",
+                mason = "Mason",
+                oil = "Oil",
+              },
+            },
+          },
+          lualine_z = { { "tabs", cond = function() return #vim.api.nvim_list_tabpages() > 1 end } },
+        },
         -- https://github.com/nvim-lualine/lualine.nvim#available-extensions
         -- https://github.com/nvim-lualine/lualine.nvim/blob/master/lua/lualine/extensions
-        extensions = { "lazy", "mason", "neo-tree", "aerial", "quickfix", "man", "trouble", "nvim-dap-ui" },
+        extensions = { "lazy", "mason", "neo-tree", "aerial", "quickfix", "man", "oil", "fzf" },
       }
     end,
   },

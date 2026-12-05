@@ -2,7 +2,7 @@ return {
   -- HTTP Client
   -- treesitter: http, json
   {
-    "mistweaverco/kulala.nvim",
+    "dont-be-evil-company/kulala.nvim", -- formerly mistweaverco/kulala.nvim
     ft = { "http", "rest" },
     opts = {
       default_env = "default",

@@ -16,6 +16,7 @@ return {
   {
     "nvim-neo-tree/neo-tree.nvim",
     cmd = "Neotree",
+    dependencies = { "nvim-lua/plenary.nvim", "MunifTanjim/nui.nvim" },
     deactivate = function()
       vim.cmd([[Neotree close]])
     end,
@@ -30,7 +31,7 @@ return {
     end,
     opts = {
       sources = { "filesystem", "buffers", "git_status" },
-      open_files_do_not_replace_types = { "terminal", "Trouble", "qf", "aerial", "Outline", "notify", "edgy" },
+      open_files_do_not_replace_types = { "terminal", "qf", "aerial", "snacks_notif" },
       filesystem = {
         bind_to_cwd = false,
         follow_current_file = { enabled = true },

@@ -31,12 +31,8 @@ require("lazy").setup({
   { import = "plugins.extras.lang" },
 }, {
   concurrency = 10,
-  -- sudo dnf install compat-lua-devel compat-lua luarocks
-  -- sudo ln -sf /usr/bin/lua-5.1 /usr/bin/lua5.1
-  rocks = {
-    enabled = true,
-    hererocks = false, -- always use luarocks
-  },
+  -- no plugin depends on luarocks
+  rocks = { enabled = false },
   defaults = {
     -- By default, only LazyVim plugins will be lazy-loaded. Your custom plugins will load during startup.
     -- If you know what you're doing, you can set this to `true` to have all your custom plugins lazy-loaded by default.

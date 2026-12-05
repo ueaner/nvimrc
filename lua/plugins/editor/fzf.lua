@@ -2,6 +2,14 @@ return {
   {
     "ibhagwan/fzf-lua",
     cmd = "FzfLua",
+    init = function()
+      -- use fzf-lua for vim.ui.select (vim.ui.input is provided by snacks.input)
+      ---@diagnostic disable-next-line: duplicate-set-field
+      vim.ui.select = function(...)
+        require("lazy").load({ plugins = { "fzf-lua" } })
+        return vim.ui.select(...)
+      end
+    end,
     opts = function(_, opts)
       local config = require("fzf-lua.config")
       local actions = require("fzf-lua.actions")
@@ -15,11 +23,6 @@ return {
       config.defaults.keymap.fzf["ctrl-b"] = "preview-page-up"
       config.defaults.keymap.builtin["<c-f>"] = "preview-page-down"
       config.defaults.keymap.builtin["<c-b>"] = "preview-page-up"
-
-      -- Trouble
-      if U.has("trouble.nvim") then
-        config.defaults.actions.files["ctrl-t"] = require("trouble.sources.fzf").actions.open
-      end
 
       -- use the same prompt for all
       local defaults = require("fzf-lua.profiles.default-title")
@@ -106,9 +109,6 @@ return {
         },
         lsp = {
           symbols = {
-            symbol_hl = function(s)
-              return "TroubleIcon" .. s
-            end,
             symbol_fmt = function(s)
               return s:lower() .. "\t"
             end,
@@ -122,6 +122,7 @@ return {
     end,
     config = function(_, opts)
       require("fzf-lua").setup(opts)
+      require("fzf-lua").register_ui_select()
     end,
   },
 }

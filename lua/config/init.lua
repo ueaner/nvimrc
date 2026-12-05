@@ -5,11 +5,6 @@ local M = {}
 
 M.excluded_filetypes = {
   "",
-  "NvimTree",
-  "Outline",
-  "TelescopePrompt",
-  "TelescopeResults",
-  "Trouble",
   "aerial",
   "alpha",
   "checkhealth",
@@ -21,7 +16,7 @@ M.excluded_filetypes = {
   "man",
   "mason",
   "neo-tree",
-  "notify",
+  "snacks_notif",
 }
 
 -- close some filetypes with <q>
@@ -29,46 +24,26 @@ M.close_with_q = {
   "PlenaryTestPopup",
   "checkhealth",
   "help",
-  "dbout", -- vim-dadbod-ui output
+  "grug-far",
   "httpResult",
   "lspinfo", -- esc
-  "neotest-output",
-  "neotest-output-panel",
-  "neotest-summary",
-  "dap-float",
-  "notify",
   "oil",
   "qf",
   "query", -- :InspectTree
-  "spectre_panel",
-  "startuptime",
   "tsplayground",
   "gitsigns-blame",
-  "jqx",
 }
 
 -- close some filetypes (float window) with <esc>
 M.close_with_esc = {
-  "dap-float",
-  "notify",
+  "snacks_notif",
 }
 
 -- icons used by other plugins
 M.icons = {
   general = {
     lsp = "",
-    dap = "",
     treesitter = "",
-    debugging = "",
-  },
-  -- https://microsoft.github.io/vscode-codicons/dist/codicon.html
-  -- https://microsoft.github.io/vscode-codicons/dist/codicon.csv
-  dap = {
-    Stopped = { "󰁕 ", "DiagnosticWarn", "DapStoppedLine" },
-    Breakpoint = " ",
-    BreakpointCondition = " ",
-    BreakpointRejected = { " ", "DiagnosticError" },
-    LogPoint = ".>",
   },
   diagnostics = {
     Error = " ",
@@ -85,13 +60,11 @@ M.icons = {
     Array = " ",
     Boolean = "󰨙 ",
     Class = " ",
-    Codeium = "󰘦 ",
     Color = " ",
     Control = " ",
     Collapsed = " ",
     Constant = "󰏿 ",
     Constructor = " ",
-    Copilot = " ",
     Enum = " ",
     EnumMember = " ",
     Event = " ",
@@ -178,12 +151,12 @@ end
 -- keys requires _G.U variable
 M.keys = require("config.keymaps.keys")
 
--- Explorer: Outline, Database, etc
+-- Explorer: Outline, etc
 M.sidebar = {
   width = vim.fn.winwidth(0) > 150 and 40 or 36,
 }
 
--- Panel: Output, Terminal, etc
+-- Panel: Terminal, etc
 M.panel = {
   height = vim.fn.winheight(0) > 35 and 10 or 8,
 }

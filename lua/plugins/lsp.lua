@@ -13,14 +13,6 @@ return {
     dependencies = {
       "mason-org/mason.nvim",
       "mason-org/mason-lspconfig.nvim",
-      -- inc-rename.nvim instead of vim.lsp.buf.rename
-      {
-        "smjonas/inc-rename.nvim",
-        lazy = true,
-        opts = {
-          cmd_name = "Rename",
-        },
-      },
     },
     opts_extend = { "servers.*.keys" },
     opts = {
@@ -174,6 +166,12 @@ return {
       end
 
       vim.diagnostic.config(vim.deepcopy(opts.diagnostics))
+
+      -- completion capabilities (blink.cmp)
+      if U.has("blink.cmp") then
+        opts.servers["*"] = opts.servers["*"] or {}
+        opts.servers["*"].capabilities = require("blink.cmp").get_lsp_capabilities(opts.servers["*"].capabilities)
+      end
 
       if opts.servers["*"] then
         vim.lsp.config("*", opts.servers["*"])

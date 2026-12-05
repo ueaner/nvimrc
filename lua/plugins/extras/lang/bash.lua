@@ -11,7 +11,7 @@ local conf = {
   parsers = { -- nvim-treesitter: language parsers
     "bash",
   },
-  cmdtools = { -- mason.nvim: cmdline tools for LSP servers, DAP servers, formatters and linters
+  cmdtools = { -- mason.nvim: cmdline tools for LSP servers, formatters and linters
     "bash-language-server",
     "shfmt",
     "shellcheck", -- bashls is integrated, so no extra diagnostics bridge is needed

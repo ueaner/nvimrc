@@ -9,7 +9,6 @@
 ---@field toggle util.toggle
 ---@field format util.format
 ---@field lazier util.lazier
----@field dap util.dap
 ---@field yadi util.yadi
 local M = {}
 
@@ -25,10 +24,10 @@ setmetatable(M, {
 -- Examples:
 -- ```lua
 --    require("util").on_ft("go", function(event)
---      vim.keymap.set("n", "<leader>dt", function()
---        require("dap-go").debug_test()
---      end, { desc = "debug test", buffer = event.buf })
---    end, "daptest")
+--      vim.keymap.set("n", "<leader>cR", function()
+--        vim.lsp.buf.references()
+--      end, { desc = "References", buffer = event.buf })
+--    end, "goref")
 -- ```
 --- @param ft string|string[]
 --- @param cb function|string

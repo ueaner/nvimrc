@@ -1,95 +1,55 @@
 return {
   -- auto completion
   {
-    "hrsh7th/nvim-cmp",
+    "saghen/blink.cmp",
+    version = "1.*", -- use release tags to download the prebuilt fuzzy matcher binary
     event = "InsertEnter",
-    dependencies = {
-      "hrsh7th/cmp-nvim-lsp",
-      "hrsh7th/cmp-buffer",
-      "hrsh7th/cmp-path",
-      {
-        "garymjr/nvim-snippets",
-        opts = {
-          friendly_snippets = true,
-          global_snippets = { "all", "global" },
-        },
-        dependencies = { "rafamadriz/friendly-snippets" },
+    dependencies = { "rafamadriz/friendly-snippets" },
+    opts_extend = { "sources.default" },
+    ---@module 'blink.cmp'
+    ---@type blink.cmp.Config
+    opts = {
+      keymap = {
+        preset = "enter",
+        ["<A-.>"] = { "show", "show_documentation", "hide_documentation" },
+        ["<A-,>"] = { "hide", "fallback" },
+        ["<C-f>"] = { "scroll_documentation_down", "fallback" },
+        ["<C-b>"] = { "scroll_documentation_up", "fallback" },
+        ["<C-d>"] = { "scroll_documentation_down", "fallback" },
+        ["<C-u>"] = { "scroll_documentation_up", "fallback" },
       },
+      appearance = {
+        nerd_font_variant = "mono",
+      },
+      completion = {
+        list = { selection = { preselect = true, auto_insert = true } },
+        documentation = {
+          auto_show = true,
+          auto_show_delay_ms = 200,
+          window = { border = "rounded" },
+        },
+        ghost_text = { enabled = true },
+        menu = {
+          draw = { treesitter = { "lsp" } },
+        },
+      },
+      -- signature help is provided by `gK` / `<C-k>` (vim.lsp.buf.signature_help)
+      signature = { enabled = false },
+      sources = {
+        default = { "lsp", "path", "snippets", "buffer" },
+      },
+      -- keep the native command-line completion
+      cmdline = { enabled = false },
+      fuzzy = { implementation = "prefer_rust_with_warning" },
     },
-    opts = function(_, opts)
-      -- Register nvim-cmp lsp capabilities
-      vim.lsp.config("*", { capabilities = require("cmp_nvim_lsp").default_capabilities() })
-
-      vim.api.nvim_set_hl(0, "CmpGhostText", { link = "Comment", default = true })
-      vim.api.nvim_set_hl(0, "CmpFloatBorder", { fg = U.ui.fg("FloatBorder"), bg = U.ui.bg("Normal"), default = true })
-
-      local cmp = require("cmp")
-      local border = {
-        winhighlight = "Normal:Normal,FloatBorder:CmpFloatBorder,CursorLine:PmenuSel,Search:None",
-        -- border = "single",
-      }
-
-      opts.snippet = {
-        expand = function(args)
-          vim.snippet.expand(args.body)
-        end,
-      }
-
-      ---@return cmp.ConfigSchema
-      return {
-        completion = {
-          completeopt = "menu,menuone,noinsert",
-        },
-        mapping = cmp.mapping.preset.insert({
-          ["<C-n>"] = cmp.mapping.select_next_item({ behavior = cmp.SelectBehavior.Insert }),
-          ["<C-p>"] = cmp.mapping.select_prev_item({ behavior = cmp.SelectBehavior.Insert }),
-          ["<C-b>"] = cmp.mapping.scroll_docs(-4),
-          ["<C-f>"] = cmp.mapping.scroll_docs(4),
-          ["<C-u>"] = cmp.mapping.scroll_docs(-4),
-          ["<C-d>"] = cmp.mapping.scroll_docs(4),
-          ["<A-.>"] = cmp.mapping.complete(),
-          ["<A-,>"] = cmp.mapping.abort(),
-          ["<CR>"] = cmp.mapping.confirm({ behavior = cmp.ConfirmBehavior.Insert, select = true }),
-          ["<C-CR>"] = function(fallback)
-            cmp.abort()
-            fallback()
-          end,
-        }),
-        -- :CmpStatus describes statuses and states of sources.
-        sources = {
-          { name = "nvim_lsp" },
-          { name = "path" },
-          { name = "buffer" },
-          { name = "snippets" }, -- nvim-snippets
-        },
-
-        ---@type cmp.FormattingConfig
-        formatting = {
-          format = function(_, item)
-            -- Maximum length of extra text for popup menu is 40
-            local width = U.config.sidebar.width
-            if type(item.menu) == "string" and string.len(item.menu) > width then
-              item.menu = string.sub(item.menu, 1, width) .. "..."
-            end
-
-            local icons = U.config.icons.kinds
-            if icons[item.kind] then
-              item.kind = icons[item.kind] .. item.kind
-            end
-            return item
-          end,
-        },
-        window = {
-          -- completion = cmp.config.window.bordered(border),
-          ---@type cmp.WindowConfig
-          documentation = cmp.config.window.bordered(border),
-        },
-        experimental = {
-          ghost_text = {
-            hl_group = "CmpGhostText",
-          },
-        },
-      }
+    config = function(_, opts)
+      -- Reuse the shared LSP kind icons (strip the trailing padding space)
+      local kind_icons = {}
+      for kind, icon in pairs(U.config.icons.kinds) do
+        kind_icons[kind] = vim.trim(icon)
+      end
+      opts.appearance = vim.tbl_deep_extend("force", opts.appearance or {}, { kind_icons = kind_icons })
+      require("blink.cmp").setup(opts)
     end,
   },
 }

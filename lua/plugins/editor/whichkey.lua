@@ -10,20 +10,16 @@ return {
       plugins = { spelling = true },
       ---@type wk.Spec
       spec = {
-        -- { "<leader>t", group = "test" },
-        { "<leader>t", group = "test", mode = "n" },
-        { "<leader>t", group = "translate", mode = "x", desc = "Translate" },
+        { "<leader>t", group = "terminal", mode = "n" },
         {
           mode = { "n", "v" },
           { "<leader>c", group = "code" },
-          { "<leader>d", group = "debug" },
-          { "<leader>dw", group = "dap widgets" },
           { "<leader>f", group = "file/find" },
           { "<leader>g", group = "git" },
           { "<leader>gh", group = "hunks" },
           { "<leader>m", group = "manager/info", icon = { icon = "", color = "green" } },
           { "<leader>n", group = "notes", icon = { icon = "", color = "green" } },
-          { "<leader>r", group = "run/repl", icon = { icon = "", color = "red" } },
+          { "<leader>r", group = "http request", icon = { icon = "", color = "red" } },
           { "<leader>u", group = "ui", icon = { icon = "󰙵 ", color = "cyan" } },
           { "<leader>v", group = "tool", icon = { icon = " ", color = "magenta" } },
           { "<leader>x", group = "diagnostics/quickfix", icon = { icon = "󱖫 ", color = "green" } },

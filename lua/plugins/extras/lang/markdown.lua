@@ -14,7 +14,7 @@ local conf = {
     "markdown",
     "markdown_inline",
   },
-  cmdtools = { -- mason.nvim: cmdline tools for LSP servers, DAP servers, formatters and linters
+  cmdtools = { -- mason.nvim: cmdline tools for LSP servers, formatters and linters
     "prettier",
   },
   formatters = { -- conform.nvim

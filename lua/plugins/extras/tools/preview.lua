@@ -1,13 +1,4 @@
 return {
-  -- browse and preview json files
-  -- 1. jsonls save auto-formatting
-  -- 2. outline.nvim browse and search
-  {
-    "gennaro-tedesco/nvim-jqx",
-    event = { "LazyFile", "VeryLazy" },
-    ft = { "json", "yaml" },
-  },
-
   -- previewing markdown in terminal
   -- {
   --   "ellisonleao/glow.nvim",
@@ -41,7 +32,6 @@ return {
   -- rendering markdown in neovim
   {
     "MeanderingProgrammer/render-markdown.nvim",
-    event = { "LazyFile", "VeryLazy" },
     ft = { "markdown" },
     opts = {
       code = {

@@ -17,10 +17,8 @@ Just press any key like `,` will displays a popup with all possible keymaps star
 8.  [Navigation](#navigation)
 9.  [Buffers](#buffers)
 10. [Fuzzy finder](#fuzzy-finder)
-11. [Debug](#debug)
-12. [Tests](#tests)
-13. [Run/REPL](#run/repl)
-14. [More](#more)
+11. [Http request](#http-request)
+12. [More](#more)
 
 ## Modes
 
@@ -108,7 +106,7 @@ Command-line mode uses readline-style keymaps.
 
 | Key          | Description                       | Mode | Provider   |
 | ------------ | --------------------------------- | ---- | ---------- |
-|              | auto completion                   | i    | [nvim-cmp] |
+|              | auto completion                   | i    | [blink.cmp] |
 | `K`          | Hover                             | n    | LSP        |
 | `gK`         | Trigger Signature Help            | n    | LSP        |
 | `<c-k>`      | Trigger Signature Help            | i    | LSP        |
@@ -122,11 +120,11 @@ Command-line mode uses readline-style keymaps.
 | `<leader>cn` | Rename                            | n    | LSP        |
 | `grn`        | Rename                            | n    | LSP        |
 | `<leader>ca` | Code Action                       | n, v | LSP        |
+| `ga`         | Code Action Preview               | n, v | [fzf-lua]  |
 | `gra`        | Code Action                       | n, v | LSP        |
 | `<leader>cl` | Code Lens                         | n, v | LSP        |
-| `<leader>cr` | Refactor                          | n, v | LSP        |
 | `<leader>cc` | Code Clean                        | n    | LSP        |
-| `<leader>fs` | Goto Document Symbol              | n    | LSP        |
+| `<leader>fs` | Goto Document Symbol              | n    | [fzf-lua]  |
 | `gO`         | Goto Document Symbol              | n    | LSP        |
 | `gf`         | Goto File                         | n, v | editing    |
 | `gi`         | Move to last insertion and INSERT | n    | insert     |
@@ -153,7 +151,8 @@ See `:help text-objects`, command usage rules `[command] [text object | motion]`
 | `<C-v> k` | Select line above                               | n    | Visual-mode       |
 | `I`       | Insert cursor at before of each selected column | v    | Insert-mode       |
 | `A`       | Insert cursor at after of each selected column  | v    | Insert-mode       |
-| `m`       | Visually select/change/delete/yank              | o    | [nvim-treehopper] |
+| `S`       | Select syntax node (`vS`, `dS`, `yS`)           | n, o, x | [flash.nvim]   |
+| `ii`/`ai` | Inner/around indent scope                       | o, x | [snacks.nvim]     |
 
 ## Display
 
@@ -162,44 +161,40 @@ See `:help text-objects`, command usage rules `[command] [text object | motion]`
 - prefix: `<leader>u` for ui
 - prefix: `<leader>v` for tool
 
-| Key          | Description             | Mode | Provider                 |
-| ------------ | ----------------------- | ---- | ------------------------ |
-| `gz`         | Zen Mode                | n, t | [zen-mode.nvim]          |
-| `<C-=>`      | Zoom in                 | n, t | system                   |
-| `<C-->`      | Zoom out                | n, t | system                   |
-| `<leader>e`  | File Explorer           | n, t | [neo-tree.nvim]          |
-| `<leader>E`  | Database Explorer       | n    | [vim-dadbod]             |
-| `ge`         | Git Explorer            | n    | [neo-tree.nvim]          |
-| `<leader>o`  | Outline                 | n    | [aerial.nvim]            |
-| `<leader>tt` | Terminal                | n, t | [nvterm]                 |
-| `<leader>gg` | Lazygit                 | n    | [lazygit]                |
-| `<leader>gt` | Tig                     | n    | [tig]                    |
-| `<leader>mz` | Lazy                    | n    | [lazy.nvim]              |
-| `<leader>mm` | Mason                   | n    | [mason.nvim]             |
-| `<leader>ml` | Lsp Info                | n    | [nvim-lspconfig]         |
-| `<leader>mt` | Treesitter Health       | n    | [nvim-treesitter]        |
-| `<leader>md` | Dap Show Log            | n    | [nvim-dap]               |
-| `<leader>mc` | Conform Info            | n    | [conform.nvim]           |
-| `<leader>mf` | Lazy Format Info        | n    | LazyFormatInfo           |
-| `<leader>mb` | Buffer Info             | n    | [util.ui]                |
-| `<leader>mk` | Which Key               | n    | [which-key.nvim]         |
-| `<leader>mn` | Noice History           | n    | [noice.nvim]             |
-| `<leader>dd` | Show DAP configurations | n    | [nvim-dap]               |
-|              | Show Output Panel       | n    |                          |
-| `<leader>cp` | Preview (markdown)      | n    | [glow.nvim]              |
-| `<leader>cp` | Live Preview (markdown) | n    | [peek.nvim]              |
-| `<leader>cp` | Live Preview (plantuml) | n    | [plantuml-previewer.vim] |
+| Key          | Description          | Mode | Provider          |
+| ------------ | -------------------- | ---- | ----------------- |
+| `gz`         | Zen Mode             | n    | [snacks.nvim]     |
+| `<C-=>`      | Zoom in              | n, t | system            |
+| `<C-->`      | Zoom out             | n, t | system            |
+| `<leader>e`  | File Explorer        | n, t | [neo-tree.nvim]   |
+| `ge`         | Git Explorer         | n    | [neo-tree.nvim]   |
+| `<leader>o`  | Outline              | n    | [aerial.nvim]     |
+| `<leader>cs` | Outline              | n    | [aerial.nvim]     |
+| `<leader>tt` | Terminal             | n, t | [snacks.nvim]     |
+| `<leader>gg` | Lazygit              | n    | [lazygit]         |
+| `<leader>gt` | Tig                  | n    | [tig]             |
+| `<leader>mz` | Lazy                 | n    | [lazy.nvim]       |
+| `<leader>mm` | Mason                | n    | [mason.nvim]      |
+| `<leader>ml` | Lsp Info             | n    | [nvim-lspconfig]  |
+| `<leader>mt` | Treesitter Health    | n    | [nvim-treesitter] |
+| `<leader>mc` | Conform Info         | n    | [conform.nvim]    |
+| `<leader>mf` | Lazy Format Info     | n    | LazyFormatInfo    |
+| `<leader>mb` | Buffer Info          | n    | [util.ui]         |
+| `<leader>mk` | Which Key            | n    | [which-key.nvim]  |
+| `<leader>mn` | Notification History | n    | [snacks.nvim]     |
+| `<leader>un` | Dismiss Notifications | n   | [snacks.nvim]     |
+| `<leader>um` | Markdown Render      | n    | [render-markdown.nvim] |
 
 ## Find and replace
 
-| Key          | Description                | Mode    | Provider         |
-| ------------ | -------------------------- | ------- | ---------------- |
-| `<leader>fr` | Replace in files (Spectre) | n       | [nvim-spectre]   |
-| `<leader>/`  | Find in files (grep)       | n       | [telescope.nvim] |
-| `*`          | Search forward             | n, v    | pattern          |
-| `#`          | Search backward            | n, v    | pattern          |
-| `n`          | Find next                  | n, x, o | pattern          |
-| `N`          | Find previous              | n, x, o | pattern          |
+| Key          | Description          | Mode    | Provider        |
+| ------------ | -------------------- | ------- | --------------- |
+| `<leader>fr` | Replace in files     | n, v    | [grug-far.nvim] |
+| `<leader>/`  | Find in files (grep) | n, v    | [fzf-lua]       |
+| `*`          | Search forward       | n, v    | pattern         |
+| `#`          | Search backward      | n, v    | pattern         |
+| `n`          | Find next            | n, x, o | pattern         |
+| `N`          | Find previous        | n, x, o | pattern         |
 
 ## Navigation
 
@@ -208,18 +203,18 @@ See `:help text-objects`, command usage rules `[command] [text object | motion]`
 | Key          | Description                    | Mode | Provider             |
 | ------------ | ------------------------------ | ---- | -------------------- |
 | `:{number}`  | Go to Line                     | n    | cmdline              |
-| `<leader>ff` | Go to File                     | n    | [telescope.nvim]     |
-| `<leader>fs` | Find Symbols                   | n    | [telescope.nvim]     |
-| `]t`         | Next todo comment              | n    | [todo-comments.nvim] |
-| `[t`         | Previous todo comment          | n    | [todo-comments.nvim] |
-| `<leader>xt` | Todo (Trouble)                 | n    | [todo-comments.nvim] |
-| `<leader>xT` | Todo                           | n    | [todo-comments.nvim] |
-| `<leader>xx` | Diagnostics (Trouble)          | n    | [trouble.nvim]       |
-| `<leader>xX` | Document Diagnostics (Trouble) | n    | [trouble.nvim]       |
+| `<leader>ff` | Go to File                     | n    | [fzf-lua]            |
+| `<leader>fs` | Find Symbols                   | n    | [fzf-lua]            |
+| `<leader>fS` | Find Workspace Symbols         | n    | [fzf-lua]            |
+| `<leader>xt` | Todo (grep TODO/FIXME/...)     | n    | [fzf-lua]            |
+| `<leader>xx` | Diagnostics                    | n    | [fzf-lua]            |
+| `<leader>xX` | Document Diagnostics           | n    | [fzf-lua]            |
 | `<leader>xl` | Location List                  | n    | quickfix             |
-| `<leader>xl` | Location List (Trouble)        | n    | [trouble.nvim]       |
 | `<leader>xq` | Quickfix List                  | n    | quickfix             |
-| `<leader>xq` | Quickfix List (Trouble)        | n    | [trouble.nvim]       |
+| `[q`         | Previous Quickfix              | n    | quickfix             |
+| `]q`         | Next Quickfix                  | n    | quickfix             |
+| `[i`         | Top of indent scope            | n    | [snacks.nvim]        |
+| `]i`         | Bottom of indent scope         | n    | [snacks.nvim]        |
 | `<C-i>`      | Go forward                     | n    | jumplist             |
 | `<C-o>`      | Go backward                    | n    | jumplist             |
 | `]d`         | Next Diagnostic                | n    | LSP                  |
@@ -268,176 +263,92 @@ See `:help text-objects`, command usage rules `[command] [text object | motion]`
 | `<C-s>`       | Save file                          | n, i, v | editing           |
 | `<C-p>`       | Prev buffer                        | n       |                   |
 | `<C-n>`       | Next buffer                        | n       |                   |
-| `[b`          | Prev buffer                        | n       | [bufferline.nvim] |
-| `]b`          | Next buffer                        | n       | [bufferline.nvim] |
-| `[B`          | Move Buffer Prev                   | n       | [bufferline.nvim] |
-| `]B`          | Move Buffer Next                   | n       | [bufferline.nvim] |
+| `[b`          | Prev buffer                        | n       | buffers           |
+| `]b`          | Next buffer                        | n       | buffers           |
+| `<leader>,`   | Switch Buffer                      | n       | [fzf-lua]         |
+| `<leader>b1`…`<leader>b9` | Go to Buffer 1-9 (index shown in buffer line) | n | [lualine.nvim] |
 | `<leader>bb`  | Switch to Other Buffer             | n       | editing           |
 | `<leader>bd`  | Delete Buffer                      | n       | [util.ui]         |
 | `<leader>bo`  | Delete Other Buffers (Buffer Only) | n       | [util.ui]         |
-| `<leader>bp`  | Toggle Pin Buffer                  | n       | [bufferline.nvim] |
-| `<leader>bP`  | Delete Non-Pinned Buffers          | n       | [bufferline.nvim] |
 
 ## Fuzzy finder
 
 - prefix: `<leader>f` for file/find
 
-| Key               | Description               | Mode | Provider         |
-| ----------------- | ------------------------- | ---- | ---------------- |
-| `<leader><space>` | Telescope Builtin         | n    | [telescope.nvim] |
-| `<leader>fa`      | same as `<leader><space>` | n    | [telescope.nvim] |
-| `<leader>,`       | Switch Buffer             | n    | [telescope.nvim] |
-| `<leader>/`       | Find in Files (Grep)      | n    | [telescope.nvim] |
-| `<leader>/`       | Find in Files (Grep)      | v    | [telescope.nvim] |
-| `<leader>:`       | Command History           | n    | [telescope.nvim] |
-| `<leader>fc`      | Cheatsheets               | n    | [telescope.nvim] |
-| `<leader>fk`      | Keymaps                   | n    | [telescope.nvim] |
-| `<leader>fs`      | Go to Symbol              | n    | [telescope.nvim] |
-| `<leader>ff`      | Find Files                | n    | [telescope.nvim] |
-| `<leader>fg`      | Find Git Files            | n    | [telescope.nvim] |
-| `<leader>fR`      | Recent                    | n    | [telescope.nvim] |
-| `<leader>fp`      | Find Project              | n    | [telescope.nvim] |
-| `<leader>fx`      | Find Plugin Config        | n    | [telescope.nvim] |
-| `<leader>fz`      | Find Plugin File          | n    | [telescope.nvim] |
+| Key               | Description               | Mode | Provider  |
+| ----------------- | ------------------------- | ---- | --------- |
+| `<leader><space>` | FzfLua Builtin            | n    | [fzf-lua] |
+| `<leader>fa`      | same as `<leader><space>` | n    | [fzf-lua] |
+| `<leader>,`       | Switch Buffer             | n    | [fzf-lua] |
+| `<leader>/`       | Find in Files (Grep)      | n    | [fzf-lua] |
+| `<leader>/`       | Find in Files (Grep)      | v    | [fzf-lua] |
+| `<leader>:`       | Command History           | n    | [fzf-lua] |
+| `<leader>fk`      | Keymaps                   | n    | [fzf-lua] |
+| `<leader>fh`      | Help Pages                | n    | [fzf-lua] |
+| `<leader>fs`      | Go to Symbol              | n    | [fzf-lua] |
+| `<leader>fS`      | Go to Workspace Symbol    | n    | [fzf-lua] |
+| `<leader>ff`      | Find Files                | n    | [fzf-lua] |
+| `<leader>fg`      | Find Git Files            | n    | [fzf-lua] |
+| `<leader>fR`      | Recent                    | n    | [fzf-lua] |
+| `<leader>fp`      | Find Project (zoxide)     | n    | [fzf-lua] |
+| `<leader>fx`      | Find Plugin Config        | n    | [fzf-lua] |
+| `<leader>fz`      | Find Plugin File          | n    | [fzf-lua] |
 
-## Debug
+Grep with a glob: type `foo -- *.lua` in `<leader>/`.
 
-- prefix: `<leader>d` for debug
+## Http request
 
-| Key           | Description                  | Mode | Provider          |
-| ------------- | ---------------------------- | ---- | ----------------- |
-| `<leader>da`  | All Commands                 | n    | [telescope.nvim]  |
-| `<leader>db`  | Toggle Breakpoint            | n    | [nvim-dap]        |
-| `<leader>dc`  | Start / Continue             | n    | [nvim-dap]        |
-| `<leader>di`  | Step Into                    | n    | [nvim-dap]        |
-| `<leader>do`  | Step Out                     | n    | [nvim-dap]        |
-| `<leader>dn`  | Step Over (Next)             | n    | [nvim-dap]        |
-| `<leader>dh`  | Step to Cursor (Here)        | n    | [nvim-dap]        |
-| `<A-e>`       | evel                         | n, v | [nvim-dap-ui]     |
-| `<leader>de`  | Show Hover (expression)      | n, v | [nvim-dap-ui]     |
-| `<leader>d.`  | Run Last                     | n    | [nvim-dap]        |
-| `<leader>dk`  | Up (stacktrace)              | n    | [nvim-dap]        |
-| `<leader>dj`  | Down (stacktrace)            | n    | [nvim-dap]        |
-| `<leader>dq`  | Stop                         | n    | [nvim-dap]        |
-| `<leader>dd`  | Show DAP configurations      | n    | [telescope.nvim]  |
-| `<leader>dr`  | Start / Continue             | n    | [nvim-dap]        |
-| `<leader>dR`  | Restart                      | n    | [nvim-dap]        |
-| `<leader>dx`  | Show All Breakpoints         | n    | [telescope.nvim]  |
-| `<leader>dX`  | Remove All Breakpoints       | n    | [nvim-dap]        |
-| `<leader>dB`  | Conditional Breakpoint       | n    | [nvim-dap]        |
-| `<leader>du`  | Dap UI                       | n    | [nvim-dap-ui]     |
-| `<leader>dwe` | Show Eval (float window)     | n    | [nvim-dap]        |
-| `<leader>dws` | Show Sessions (float window) | n    | [nvim-dap]        |
-| `<leader>dt`  | Debug test                   | n    | [nvim-dap-go]     |
-| `<leader>dT`  | Debug last test              | n    | [nvim-dap-go]     |
-| `<leader>dC`  | Debug Class                  | n    | [nvim-dap-python] |
-| `<leader>dM`  | Debug Method                 | n    | [nvim-dap-python] |
-| `<leader>dS`  | Debug Selection              | n    | [nvim-dap-python] |
-| `<leader>D`   | Neovim log set to            |
+- prefix: `<leader>r` for http request (`.http` files)
 
-## Tests
-
-- prefix: `<leader>t` for tests
-
-| Key          | Description       | Mode | Provider  |
-| ------------ | ----------------- | ---- | --------- |
-| `<leader>ta` | Attach            | n    | [neotest] |
-| `<leader>tr` | Run Nearest       | n    | [neotest] |
-| `<leader>t.` | Run Last          | n    | [neotest] |
-| `<leader>tf` | Run File          | n    | [neotest] |
-| `<leader>tq` | Stop              | n    | [neotest] |
-| `<leader>to` | Show Output       | n    | [neotest] |
-| `<leader>ts` | Show Summary      | n    | [neotest] |
-| `<leader>td` | Debug Nearest     | n    | [neotest] |
-| `<leader>tO` | Show Output Panel | n    | [neotest] |
-
-## Run/REPL
-
-- prefix: `<leader>r` for run/REPL
-
-| Key             | Description           | Mode | Provider      |
-| --------------- | --------------------- | ---- | ------------- |
-| **REPL**        |                       |      | REPL          |
-| `<leader>rr`    | Run code block        | n, v | [iron.nvim]   |
-| `<leader>rl`    | Run cursor line       | n    | [iron.nvim]   |
-| `<leader>rf`    | Run file              | n    | [iron.nvim]   |
-| `<leader>r<cr>` | Send `return` to repl | n    | [iron.nvim]   |
-| `<leader>ri`    | Interrupt (`<C-c>`)   | n    | [iron.nvim]   |
-| `<leader>rq`    | Quit                  | n    | [iron.nvim]   |
-| `<leader>rx`    | Clear                 | n    | [iron.nvim]   |
-| `<leader>ru`    | Repl UI Toggle        | n    | [iron.nvim]   |
-| `<leader>rR`    | Repl Restart          | n    | [iron.nvim]   |
-| `<leader>rF`    | Repl Focus            | n    | [iron.nvim]   |
-| **Others**      |                       |      | Clients       |
-| `<leader>rr`    | Run gRPC request      | n    | [grpc-nvim]   |
-| `<leader>rr`    | Run http request      | n    | [kulala.nvim] |
-| `<leader>r.`    | Run Last Http Request | n    | [kulala.nvim] |
-| `<leader>rc`    | Copy as cURL          | n    | [kulala.nvim] |
-| `<leader>rp`    | Paste from curl       | n    | [kulala.nvim] |
-| `<leader>rs`    | Show stats            | n    | [kulala.nvim] |
+| Key          | Description           | Mode | Provider      |
+| ------------ | --------------------- | ---- | ------------- |
+| `<leader>rr` | Run http request      | n    | [kulala.nvim] |
+| `<leader>r.` | Run Last Http Request | n    | [kulala.nvim] |
+| `<leader>rc` | Copy as cURL          | n    | [kulala.nvim] |
+| `<leader>rp` | Paste from curl       | n    | [kulala.nvim] |
+| `<leader>rs` | Show stats            | n    | [kulala.nvim] |
+| `<leader>rq` | Close window          | n    | [kulala.nvim] |
 
 ## More
 
-| Key              | Description                      | Mode | Provider         |
-| ---------------- | -------------------------------- | ---- | ---------------- |
-| **Fuzzy Finder** | Keymaps for `Telescope`          |      | Telescope        |
-| `<C-/>`          | Show mappings for picker actions | i    | [telescope.nvim] |
-| `?`              | Show mappings for picker actions | n    | [telescope.nvim] |
-| `j/k`            | Next/previous                    | n    | [telescope.nvim] |
-| `H/M/L`          | Select High/Middle/Low           | n    | [telescope.nvim] |
-| `gg/G`           | Select the first/last item       | n    | [telescope.nvim] |
-| `<CR>`           | Confirm selection                | n    | [telescope.nvim] |
-| `<Esc><Esc>`     | Close telescope                  | i, n | [telescope.nvim] |
-| `<Tab>`          | Select/Deselect                  | i, n | [telescope.nvim] |
-| `<C-Down>`       | Next search prompt in history    | i    | [telescope.nvim] |
-| `<C-Up>`         | Prev search prompt in history    | i    | [telescope.nvim] |
-| `<C-n>`          | Next like `j`                    | i, n | [telescope.nvim] |
-| `<C-p>`          | Prev like `k`                    | i, n | [telescope.nvim] |
-| `<C-f>`          | Scroll the preview window down   | i    | [telescope.nvim] |
-| `<C-b>`          | Scroll the preview window up     | i    | [telescope.nvim] |
-| `<C-d>`          | Scroll the preview window down   | i    | [telescope.nvim] |
-| `<C-u>`          | Scroll the preview window up     | i    | [telescope.nvim] |
-| `<C-x>`          | Show all results in trouble      | i    | [telescope.nvim] |
-| `<A-x>`          | Show selected results in Trouble | i    | [telescope.nvim] |
-| `<A-p>`          | Toggle preview                   | i, n | [telescope.nvim] |
-| **Database**     | Keymaps for `vim-dadbod-ui`      |      | vim-dadbod-ui    |
-| `<leader-S>`     | Execute Query                    | i, v | [vim-dadbod-ui]  |
+| Key              | Description                     | Mode | Provider    |
+| ---------------- | ------------------------------- | ---- | ----------- |
+| **Fuzzy Finder** | Keymaps inside `fzf-lua`        |      | fzf-lua     |
+| `<F1>`           | Show help                       | i    | [fzf-lua]   |
+| `<C-n>/<C-p>`    | Next/previous                   | i    | [fzf-lua]   |
+| `<CR>`           | Confirm selection               | i    | [fzf-lua]   |
+| `<Esc>`          | Close                           | i    | [fzf-lua]   |
+| `<Tab>`          | Select/Deselect                 | i    | [fzf-lua]   |
+| `<C-q>`          | Select all and send to quickfix | i    | [fzf-lua]   |
+| `<C-x>`          | Jump to item by label           | i    | [fzf-lua]   |
+| `<C-d>/<C-u>`    | Half page down/up               | i    | [fzf-lua]   |
+| `<C-f>/<C-b>`    | Scroll the preview down/up      | i    | [fzf-lua]   |
+| `<A-i>`          | Toggle ignored files            | i    | [fzf-lua]   |
+| `<A-h>`          | Toggle hidden files             | i    | [fzf-lua]   |
+| **Completion**   | Keymaps inside `blink.cmp` menu |      | blink.cmp   |
+| `<CR>`           | Accept                          | i    | [blink.cmp] |
+| `<C-n>/<C-p>`    | Next/previous item              | i    | [blink.cmp] |
+| `<A-.>`          | Show menu / toggle docs         | i    | [blink.cmp] |
+| `<A-,>`          | Hide menu                       | i    | [blink.cmp] |
+| `<C-f>/<C-b>`    | Scroll docs down/up             | i    | [blink.cmp] |
 
 [which-key.nvim]: https://github.com/folke/which-key.nvim
-[noice.nvim]: https://github.com/folke/noice.nvim
-[bufferline.nvim]: https://github.com/akinsho/bufferline.nvim
-[nvim-spectre]: https://github.com/windwp/nvim-spectre
-[telescope.nvim]: https://github.com/nvim-telescope/telescope.nvim
-[todo-comments.nvim]: https://github.com/folke/todo-comments.nvim
-[trouble.nvim]: https://github.com/folke/trouble.nvim
-[nvim-treehopper]: https://github.com/mfussenegger/nvim-treehopper
+[lualine.nvim]: https://github.com/nvim-lualine/lualine.nvim
+[snacks.nvim]: https://github.com/folke/snacks.nvim
+[fzf-lua]: https://github.com/ibhagwan/fzf-lua
+[grug-far.nvim]: https://github.com/MagicDuck/grug-far.nvim
+[blink.cmp]: https://github.com/saghen/blink.cmp
 [flash.nvim]: https://github.com/folke/flash.nvim
-[nvim-dap]: https://github.com/mfussenegger/nvim-dap
-[nvim-dap-ui]: https://github.com/rcarriga/nvim-dap-ui
-[nvim-dap-go]: https://github.com/leoluz/nvim-dap-go
-[nvim-dap-python]: https://github.com/mfussenegger/nvim-dap-python
-[neotest]: https://github.com/nvim-neotest/neotest
-[sniprun]: https://github.com/michaelb/sniprun
-[iron.nvim]: https://github.com/ueaner/iron.nvim
-[kulala.nvim]: https://github.com/mistweaverco/kulala.nvim
-[grpc-nvim]: https://github.com/hudclark/grpc-nvim
+[kulala.nvim]: https://github.com/dont-be-evil-company/kulala.nvim
 [lazygit]: https://github.com/jesseduffield/lazygit
 [tig]: https://github.com/jonas/tig
-[zen-mode.nvim]: https://github.com/folke/zen-mode.nvim
 [neo-tree.nvim]: https://github.com/nvim-neo-tree/neo-tree.nvim
-[vim-dadbod]: https://github.com/tpope/vim-dadbod
-[vim-dadbod-ui]: https://github.com/kristijanhusak/vim-dadbod-ui
 [aerial.nvim]: https://github.com/stevearc/aerial.nvim
-[nvterm]: https://github.com/NvChad/nvterm
+[render-markdown.nvim]: https://github.com/MeanderingProgrammer/render-markdown.nvim
 [lazy.nvim]: https://github.com/folke/lazy.nvim
 [mason.nvim]: https://github.com/mason-org/mason.nvim
 [nvim-lspconfig]: https://github.com/neovim/nvim-lspconfig
 [nvim-treesitter]: https://github.com/nvim-treesitter/nvim-treesitter
-[glow.nvim]: https://github.com/ellisonleao/glow.nvim
-[peek.nvim]: https://github.com/toppair/peek.nvim
-[plantuml-previewer.vim]: https://github.com/weirongxu/plantuml-previewer.vim
-[nvim-cmp]: https://github.com/hrsh7th/nvim-cmp
 [conform.nvim]: https://github.com/stevearc/conform.nvim
-[nvim-lint]: https://github.com/mfussenegger/nvim-lint
-[util.ui]: lua/util/ui.lua
+[util.ui]: ../lua/util/ui.lua
 [which-key]: https://github.com/ueaner/nvimrc/assets/318253/ae311950-0104-4d72-a368-a1234b5ba6ab "which key"

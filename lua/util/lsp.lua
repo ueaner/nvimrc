@@ -68,7 +68,6 @@ M.action = setmetatable({}, {
 })
 
 ---@class LspCommand: lsp.ExecuteCommandParams
----@field open? boolean
 ---@field handler? lsp.Handler
 
 ---@param opts LspCommand
@@ -77,14 +76,7 @@ function M.execute(opts)
     command = opts.command,
     arguments = opts.arguments,
   }
-  if opts.open then
-    require("trouble").open({
-      mode = "lsp_command",
-      params = params,
-    })
-  else
-    return vim.lsp.buf_request(0, "workspace/executeCommand", params, opts.handler)
-  end
+  return vim.lsp.buf_request(0, "workspace/executeCommand", params, opts.handler)
 end
 
 ---@alias LazyKeysLspSpec LazyKeysSpec|{has?:string|string[], enabled?:fun():boolean}

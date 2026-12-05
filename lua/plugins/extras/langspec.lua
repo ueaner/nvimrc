@@ -5,25 +5,10 @@
 ---@field lsp LangConfig.lsp
 ---@field formatters string[]|table<string, conform.FormatterUnit[]>
 ---@field linters string[]|table<string, string[]>
----@field dap LangConfig.dap
----@field test LangConfig.test
 
 ---@class LangConfig.lsp
 ---@field servers table<string, vim.lsp.Config>
 ---@field setup table<string, fun(server:string, opts:vim.lsp.Config):boolean?>
-
----@alias LangConfig.dap (function|LangDapAdapter)[]
-
----@class LangDapAdapter
----@field [1] string? package name
----@field on_ft (fun(event:object?))
----@field config fun()
-
----@alias LangConfig.test LangTestAdapter[]|LangTestAdapter
-
----@class LangTestAdapter
----@field [1] string? package name
----@field adapters table
 
 ---@class LangSpec
 ---@field defaults LangConfig
@@ -32,26 +17,17 @@
 ---@field prepend fun(self: LangSpec, ...: LazyPluginSpec): LangSpec
 ---@field generate fun(self: LangSpec, conf: LangConfig): LazyPluginSpec[]
 
--- Checks if a string or table is empty.
-local isempty = function(s)
-  return s == nil or (type(s) == "string" and s == "") or (type(s) == "table" and next(s) == nil)
-end
-
 ---@type LangConfig
 local defaults = {
   ft = "", -- filetype
   parsers = {}, -- nvim-treesitter: language parsers
-  cmdtools = {}, -- mason.nvim: cmdline tools for LSP servers, DAP servers, formatters and linters
+  cmdtools = {}, -- mason.nvim: cmdline tools for LSP servers, formatters and linters
   lsp = {
     servers = {}, -- nvim-lspconfig: lspconfig servers settings with filetype
     setup = {}, -- nvim-lspconfig: setup lspconfig servers, see https://www.lazyvim.org/plugins/lsp#nvim-lspconfig
   },
   formatters = {}, -- conform.nvim: formatters
   linters = {}, -- nvim-lint: linters
-  dap = { -- nvim-dap: language specific extensions
-  },
-  test = { -- neotest: language specific adapters
-  },
 }
 
 ---@class LangSpec
@@ -103,7 +79,7 @@ function M:generate(conf)
     })
   end
 
-  -- cmdline tools for LSP servers, DAP servers, formatters and linters
+  -- cmdline tools for LSP servers, formatters and linters
   if not vim.tbl_isempty(conf.cmdtools) then
     table.insert(specs, {
       "mason-org/mason.nvim",
@@ -178,53 +154,6 @@ function M:generate(conf)
         linters_by_ft = linters_by_ft,
       },
     })
-  end
-
-  -- setup DAP
-  if not vim.tbl_isempty(conf.dap) then
-    for _, item in ipairs(conf.dap) do
-      if type(item) == "function" then
-        item()
-      elseif not (item[1] == nil or item[1] == "") then
-        -- Install dap adapter plugin
-        -- Automatically run `require(MAIN).setup(opts)` with `config = true`
-        local spec = { item[1], event = "VeryLazy", config = true }
-        if type(item.config) == "function" then
-          spec.config = item.config
-        end
-        if not isempty(conf.ft) then
-          spec.ft = conf.ft
-          if type(item.on_ft) == "function" then
-            spec.init = function()
-              U.on_ft(conf.ft, item.on_ft)
-            end
-          end
-        end
-        table.insert(specs, spec)
-      end
-    end
-  end
-
-  -- setup neotest adapter
-  if not vim.tbl_isempty(conf.test) then
-    local _, first = next(conf.test)
-    if type(first) == "string" then -- conf.test is LangTestAdapter
-      conf.test = { conf.test } -- to LangTestAdapter[]
-    end
-    for _, item in ipairs(conf.test) do
-      -- install neotest adapter plugin
-      if not (item[1] == nil or item[1] == "") and item.adapters then
-        local spec = {
-          "nvim-neotest/neotest",
-          optional = true,
-          dependencies = { item[1] },
-          opts = {
-            adapters = item.adapters,
-          },
-        }
-        table.insert(specs, spec)
-      end
-    end
   end
 
   self.plugin_specs = specs
