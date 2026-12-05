@@ -5,6 +5,7 @@ return {
   {
     "snacks.nvim",
     opts = {
+      bigfile = { enabled = true }, -- disable treesitter/LSP/etc. for huge or minified files (> 1.5MB)
       indent = { enabled = false }, -- indent guides are drawn by indent-blankline.nvim
       input = { enabled = true }, -- vim.ui.input (vim.ui.select is provided by fzf-lua)
       notifier = { enabled = true },

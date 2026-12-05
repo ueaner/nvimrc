@@ -15,6 +15,19 @@ vim.api.nvim_create_autocmd({ "FocusGained", "TermClose", "TermLeave" }, {
   end,
 })
 
+-- Prefer LSP folding ranges (imports, regions, comments) over treesitter when the server supports them
+vim.api.nvim_create_autocmd("LspAttach", {
+  group = augroup("lsp_folding"),
+  callback = function(ev)
+    local client = vim.lsp.get_client_by_id(ev.data.client_id)
+    if client and client:supports_method("textDocument/foldingRange") then
+      for _, win in ipairs(vim.fn.win_findbuf(ev.buf)) do
+        vim.wo[win][0].foldexpr = "v:lua.vim.lsp.foldexpr()"
+      end
+    end
+  end,
+})
+
 -- Highlight on yank
 vim.api.nvim_create_autocmd("TextYankPost", {
   group = augroup("highlight_yank"),

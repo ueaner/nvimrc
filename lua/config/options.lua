@@ -81,8 +81,13 @@ opt.softtabstop = 2
 opt.shiftround = true -- Round indent
 opt.shiftwidth = 2 -- Size of an indent
 
-opt.foldenable = false
-opt.foldmethod = "indent"
+-- Folding: treesitter by default, switched to LSP `foldingRange` on LspAttach (see autocmds.lua).
+-- Everything starts unfolded; use `zc`/`zM`/`zR` to fold/unfold.
+opt.foldmethod = "expr"
+opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+opt.foldtext = "" -- keep syntax highlighting on the folded line
+opt.foldlevel = 99
+opt.foldlevelstart = 99
 
 -- highlighting matching pairs, $VIMRUNTIME/plugin/matchparen.vim
 opt.showmatch = true
