@@ -25,7 +25,7 @@
 
 ---
 
-## 一、保留的插件（32 个）
+## 一、保留的插件（34 个）
 
 ### 核心（5）
 
@@ -78,7 +78,7 @@
 | folke/ts-comments.nvim | 增强原生 `gc` 对 tsx/vue 等嵌入语言的注释符 | 2026-06-29 | 🟢 |
 | **MagicDuck/grug-far.nvim** 🆕 | 项目级查找替换（ripgrep），替换 nvim-spectre | 2026-10-21 | 🟢 |
 
-### 导航 / 文件 / Git（5）
+### 导航 / 文件 / Git（7）
 
 | 插件 | 功能 | 最近推送 | 状态 |
 |---|---|---|---|
@@ -87,6 +87,8 @@
 | stevearc/oil.nvim | 把目录当 buffer 编辑，用来批量改名、移动 | 2026-12-02 | 🟢 |
 | stevearc/aerial.nvim | 代码大纲侧栏，并提供 lualine 面包屑 | 2026-12-02 | 🟢 |
 | lewis6991/gitsigns.nvim | 行号旁的 git 变更标记、hunk 预览/暂存/回退、行内 blame | 2026-12-04 | 🟢 |
+| **esmuellert/codediff.nvim** 🆕 | diff/review 工作区（新 tab 打开）：VSCode 风格逐字符 diff、按文件或 hunk 暂存/丢弃、PR（`:CodeDiff pr 123`）、文件/行区间历史、合并冲突解决。首次使用自动下载原生 diff 库。和 gitsigns 分工：gitsigns 管日常 buffer，codediff 管集中 review | 2026-12-04 | 🟢 |
+| **stevearc/quicker.nvim** 🆕 | quickfix/loclist 美化：对齐、语法高亮、`>`/`<` 展开或收起上下文，直接编辑后 `:w` 写回文件 | 2026-12-02 | 🟢 |
 
 ### 界面（3）
 
@@ -119,6 +121,8 @@
 | 搜索 TODO | fzf-lua 的 `grep` 搜 `TODO\|FIXME` | todo-comments |
 | HTML 标签闭合 | blink.cmp / LSP 补全 | nvim-ts-autotag |
 | 启动耗时分析 | `:Lazy profile`、`nvim --startuptime` | vim-startuptime |
+| 代码折叠 | `foldmethod=expr`：默认 `vim.treesitter.foldexpr()`，server 支持 `foldingRange` 时在 LspAttach 切到 `vim.lsp.foldexpr()`；`foldtext=""` 保留高亮，默认全展开 | nvim-ufo |
+| Undotree | `:packadd nvim.undotree`（`:Undotree`） | undotree |
 
 ## 三、用到的 snacks 模块（不另装插件）
 
@@ -131,6 +135,8 @@
 | `terminal` | 浮动终端 | nvterm |
 | `zen` / `dim` | 专注模式 | zen-mode、twilight |
 | `toggle` / `rename` | 选项开关、文件改名后通知 LSP | — |
+| `bigfile` | 超过 1.5MB 或压缩过的文件自动关闭 treesitter / LSP 等重功能，避免卡顿 | — |
+| `gitbrowse` | `<leader>gB` 在 GitHub/GitLab 打开当前行或选区，`<leader>gY` 复制链接 | — |
 
 ---
 
@@ -211,13 +217,19 @@ neotest-plenary、nvim-coverage（🟡）、overseer.nvim、nvim-nio、iron.nvim
 ### 验证
 
 - 所有 Lua 文件都能通过 `loadfile()` 语法检查。
-- `nvim --headless` 启动没有报错；lazy.nvim 解析出的正好是 32 个插件。
+- `nvim --headless` 启动没有报错；lazy.nvim 解析出的正好是 32 个插件（之后加了 quicker.nvim、codediff.nvim，现为 34 个）。
 - 强制加载全部插件没有报错；打开 Lua 文件时 lua_ls 能正常 attach，`snippetSupport=true`（说明 blink 的
   capabilities 已生效）；`vim.ui.select` 已由 fzf-lua 接管；主要键位和命令（GrugFar / FzfLua / AerialToggle /
   Neotree / Oil）都存在。
 - 未验证：`snacks.input` 只在 `UIEnter` 时接管 `vim.ui.input`，headless 下测不到；stylua 未安装，没有跑格式化。
 
-## 六、复查维护状态
+## 六、后续评估（2026-12-06）
+
+- **新增**：代码折叠、snacks.bigfile、Snacks.gitbrowse、quicker.nvim、codediff.nvim。
+- **esmuellert/codediff.nvim**（🟢）不能代替 gitsigns：它是独立的 diff/review 工作区（VSCode 风格 diff、按文件或 hunk 暂存、PR/历史/冲突解决），不在普通 buffer 里显示变更标记，也没有行内 blame。因此两个一起装，codediff 负责集中 review。不要装原版 `sindrets/diffview.nvim`（2024-08 后没有推送 🔴）。
+- **不加**：persistence.nvim（🟡，`oldfiles` 和 zoxide 够用）；AI 行内补全可以用 0.12 内置的 `vim.lsp.inline_completion` 配 `copilot-language-server`，不需要插件。
+
+## 七、复查维护状态
 
 建议每季度跑一次（需要 `GITHUB_TOKEN`，否则会被限流到 60 次/小时）：
 

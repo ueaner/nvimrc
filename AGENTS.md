@@ -2,7 +2,7 @@
 
 This is a personal Neovim configuration (not a plugin), heavily inspired by [LazyVim](https://github.com/LazyVim/LazyVim), managed with [lazy.nvim](https://github.com/folke/lazy.nvim). It targets Neovim nightly/latest.
 
-Scope: a **minimal** setup for reading code and light editing (32 plugins). In-editor testing/debugging (nvim-dap, neotest, overseer, REPL) was intentionally removed — do not re-add it. Prefer Neovim built-ins or already-enabled `snacks.nvim` modules over new plugins, and check maintenance status before adding one. `docs/plugins.md` is the authoritative plugin list (function + maintenance status + what replaced what); keep it in sync when adding/removing plugins.
+Scope: a **minimal** setup for reading code and light editing (34 plugins). In-editor testing/debugging (nvim-dap, neotest, overseer, REPL) was intentionally removed — do not re-add it. Prefer Neovim built-ins or already-enabled `snacks.nvim` modules over new plugins, and check maintenance status before adding one. `docs/plugins.md` is the authoritative plugin list (function + maintenance status + what replaced what); keep it in sync when adding/removing plugins.
 
 ## Project Type and Architecture
 
@@ -50,7 +50,7 @@ Important submodules:
 Plugin files return a list of lazy.nvim specs. Important patterns:
 
 - `lua/plugins/ui/`, `lua/plugins/editor/`, `lua/plugins/coding/`, and `lua/plugins/extras/` are directories imported recursively by lazy.nvim because `lazy.setup` imports `plugins`, `plugins.ui`, `plugins.editor`, `plugins.coding`, `plugins.extras.tools`, and `plugins.extras.lang`.
-- Core plugin choices: completion `blink.cmp`, fuzzy finder `fzf-lua` (also registered as `vim.ui.select`), find/replace `grug-far.nvim`, outline + lualine breadcrumbs `aerial.nvim`, indent guides `indent-blankline.nvim` (`snacks.indent` is disabled on purpose). `vim.ui.input`, notifications, terminal (`Snacks.terminal`) and zen mode (`Snacks.zen`) come from `snacks.nvim`.
+- Core plugin choices: completion `blink.cmp`, fuzzy finder `fzf-lua` (also registered as `vim.ui.select`), find/replace `grug-far.nvim`, outline + lualine breadcrumbs `aerial.nvim`, git gutter/blame `gitsigns.nvim` + diff/PR/history review `codediff.nvim`, quickfix `quicker.nvim`, indent guides `indent-blankline.nvim` (`snacks.indent` is disabled on purpose). `vim.ui.input`, notifications, terminal (`Snacks.terminal`) and zen mode (`Snacks.zen`) come from `snacks.nvim`.
 - LSP capabilities for completion are merged in `lua/plugins/lsp.lua` via `require("blink.cmp").get_lsp_capabilities()`.
 - Many specs rely on `Snacks` from `folke/snacks.nvim` (e.g. `Snacks.keymap.set`, `Snacks.rename.on_rename_file`). `snacks.nvim` is loaded eagerly in `lazy.lua`.
 - `LazyUtil` is a global alias for `lazy.core.util`, set in `lua/config/lazy.lua`.

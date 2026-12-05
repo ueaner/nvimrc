@@ -86,6 +86,7 @@ return {
               filetype_names = {
                 ["neo-tree"] = "Neo-tree",
                 aerial = "Outline",
+                ["codediff-explorer"] = "CodeDiff",
                 fzf = "FzfLua",
                 lazy = "Lazy",
                 mason = "Mason",

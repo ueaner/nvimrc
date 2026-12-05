@@ -122,6 +122,21 @@ local keys = {
     { "<leader>ghD", function() require("gitsigns").diffthis("~") end, desc = "Diff This ~" },
   },
 
+  -- diff / review (opens a new tab, `q` closes it)
+  ["codediff.nvim"] = {
+    { "<leader>gd", "<cmd>CodeDiff<cr>", desc = "Diff Working Tree" },
+    { "<leader>gD", "<cmd>CodeDiff --staged<cr>", desc = "Diff Staged" },
+    { "<leader>gf", "<cmd>CodeDiff history %<cr>", desc = "File History" },
+    { "<leader>gf", ":CodeDiff history<cr>", desc = "Line Range History", mode = "x" },
+    { "<leader>gl", "<cmd>CodeDiff history<cr>", desc = "Repo History" },
+  },
+
+  -- quickfix
+  ["quicker.nvim"] = {
+    { "<leader>xq", function() require("quicker").toggle() end, desc = "Quickfix List" },
+    { "<leader>xl", function() require("quicker").toggle({ loclist = true }) end, desc = "Location List" },
+  },
+
   -- outline
   ["aerial.nvim"] = {
     { "<leader>o", "<cmd>AerialToggle<cr>", desc = "Outline" },
@@ -134,6 +149,9 @@ local keys = {
     -- `<Esc><Esc>` enter normal mode, then switch windows
     { "<leader>tt", function() Snacks.terminal() end, desc = "Terminal", mode = { "n", "t" } },
     { "gz", function() Snacks.zen() end, desc = "Zen Mode" },
+    -- open the current file/line (or visual range) on GitHub/GitLab/...; `<leader>gY` copies the URL
+    { "<leader>gB", function() Snacks.gitbrowse() end, desc = "Git Browse (open)", mode = { "n", "x" } },
+    { "<leader>gY", function() Snacks.gitbrowse({ open = function(url) vim.fn.setreg("+", url) vim.notify(url, vim.log.levels.INFO, { title = "Copied URL" }) end, notify = false }) end, desc = "Git Browse (copy)", mode = { "n", "x" } },
   },
 
   -- buffer line (lualine tabline): jump to the n-th buffer shown in the tabline

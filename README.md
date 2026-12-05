@@ -62,7 +62,10 @@ See [docs/plugins.md](docs/plugins.md) for the full plugin list and maintenance 
 - Colorscheme with [tokyonight.nvim]
 - Statusline and buffer line with [lualine.nvim]
 - Indent guides with [indent-blankline.nvim]
-- Git integration with [gitsigns.nvim]
+- Git integration with [gitsigns.nvim], open on GitHub via `Snacks.gitbrowse`
+- Diff, PR and history review with [codediff.nvim]
+- Better quickfix list with [quicker.nvim]
+- Code folding via LSP `foldingRange` / Tree-sitter (built-in)
 - Notifications, input, terminal and zen mode with [snacks.nvim]
 - Markdown rendering with [render-markdown.nvim]
 - Http Client with [kulala.nvim]
@@ -133,6 +136,8 @@ Contents of ui, editor and coding directories:
 [oil.nvim]: https://github.com/stevearc/oil.nvim
 [aerial.nvim]: https://github.com/stevearc/aerial.nvim
 [gitsigns.nvim]: https://github.com/lewis6991/gitsigns.nvim
+[quicker.nvim]: https://github.com/stevearc/quicker.nvim
+[codediff.nvim]: https://github.com/esmuellert/codediff.nvim
 [which-key.nvim]: https://github.com/folke/which-key.nvim
 [flash.nvim]: https://github.com/folke/flash.nvim
 [tokyonight.nvim]: https://github.com/folke/tokyonight.nvim

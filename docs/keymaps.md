@@ -173,6 +173,13 @@ See `:help text-objects`, command usage rules `[command] [text object | motion]`
 | `<leader>tt` | Terminal             | n, t | [snacks.nvim]     |
 | `<leader>gg` | Lazygit              | n    | [lazygit]         |
 | `<leader>gt` | Tig                  | n    | [tig]             |
+| `<leader>gd` | Diff Working Tree    | n    | [codediff.nvim]   |
+| `<leader>gD` | Diff Staged          | n    | [codediff.nvim]   |
+| `<leader>gf` | File / Line History  | n, x | [codediff.nvim]   |
+| `<leader>gl` | Repo History         | n    | [codediff.nvim]   |
+| `o` / `<CR>` | Open diff (CodeDiff list) | n | [codediff.nvim]   |
+| `<leader>gB` | Git Browse (open)    | n, x | [snacks.nvim]     |
+| `<leader>gY` | Git Browse (copy)    | n, x | [snacks.nvim]     |
 | `<leader>mz` | Lazy                 | n    | [lazy.nvim]       |
 | `<leader>mm` | Mason                | n    | [mason.nvim]      |
 | `<leader>ml` | Lsp Info             | n    | [nvim-lspconfig]  |
@@ -209,8 +216,9 @@ See `:help text-objects`, command usage rules `[command] [text object | motion]`
 | `<leader>xt` | Todo (grep TODO/FIXME/...)     | n    | [fzf-lua]            |
 | `<leader>xx` | Diagnostics                    | n    | [fzf-lua]            |
 | `<leader>xX` | Document Diagnostics           | n    | [fzf-lua]            |
-| `<leader>xl` | Location List                  | n    | quickfix             |
-| `<leader>xq` | Quickfix List                  | n    | quickfix             |
+| `<leader>xl` | Location List (toggle)         | n    | [quicker.nvim]       |
+| `<leader>xq` | Quickfix List (toggle)         | n    | [quicker.nvim]       |
+| `>` / `<`    | Expand / collapse context (qf) | n    | [quicker.nvim]       |
 | `[q`         | Previous Quickfix              | n    | quickfix             |
 | `]q`         | Next Quickfix                  | n    | quickfix             |
 | `[i`         | Top of indent scope            | n    | [snacks.nvim]        |
@@ -336,6 +344,8 @@ Grep with a glob: type `foo -- *.lua` in `<leader>/`.
 [lualine.nvim]: https://github.com/nvim-lualine/lualine.nvim
 [snacks.nvim]: https://github.com/folke/snacks.nvim
 [fzf-lua]: https://github.com/ibhagwan/fzf-lua
+[quicker.nvim]: https://github.com/stevearc/quicker.nvim
+[codediff.nvim]: https://github.com/esmuellert/codediff.nvim
 [grug-far.nvim]: https://github.com/MagicDuck/grug-far.nvim
 [blink.cmp]: https://github.com/saghen/blink.cmp
 [flash.nvim]: https://github.com/folke/flash.nvim
