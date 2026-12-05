@@ -129,6 +129,8 @@ local keys = {
     { "<leader>gf", "<cmd>CodeDiff history %<cr>", desc = "File History" },
     { "<leader>gf", ":CodeDiff history<cr>", desc = "Line Range History", mode = "x" },
     { "<leader>gl", "<cmd>CodeDiff history<cr>", desc = "Repo History" },
+    -- prefill the cmdline; <Tab> completes directories, works outside git repos too
+    { "<leader>gc", ":CodeDiff dir ", desc = "Compare Directories" },
   },
 
   -- quickfix

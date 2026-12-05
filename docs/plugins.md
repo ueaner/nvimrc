@@ -87,7 +87,7 @@
 | stevearc/oil.nvim | 把目录当 buffer 编辑，用来批量改名、移动 | 2026-12-02 | 🟢 |
 | stevearc/aerial.nvim | 代码大纲侧栏，并提供 lualine 面包屑 | 2026-12-02 | 🟢 |
 | lewis6991/gitsigns.nvim | 行号旁的 git 变更标记、hunk 预览/暂存/回退、行内 blame | 2026-12-04 | 🟢 |
-| **esmuellert/codediff.nvim** 🆕 | diff/review 工作区（新 tab 打开）：VSCode 风格逐字符 diff、按文件或 hunk 暂存/丢弃、PR（`:CodeDiff pr 123`）、文件/行区间历史、合并冲突解决。首次使用自动下载原生 diff 库。和 gitsigns 分工：gitsigns 管日常 buffer，codediff 管集中 review | 2026-12-04 | 🟢 |
+| **esmuellert/codediff.nvim** 🆕 | diff/review 工作区（新 tab 打开）：VSCode 风格逐字符 diff、按文件或 hunk 暂存/丢弃、PR（`:CodeDiff pr 123`）、文件/行区间历史、目录对比（`<leader>gc` → `:CodeDiff dir a b`，不要求在 git 仓库内）、合并冲突解决。首次使用自动下载原生 diff 库。和 gitsigns 分工：gitsigns 管日常 buffer，codediff 管集中 review | 2026-12-04 | 🟢 |
 | **stevearc/quicker.nvim** 🆕 | quickfix/loclist 美化：对齐、语法高亮、`>`/`<` 展开或收起上下文，直接编辑后 `:w` 写回文件 | 2026-12-02 | 🟢 |
 
 ### 界面（3）
@@ -123,6 +123,7 @@
 | 启动耗时分析 | `:Lazy profile`、`nvim --startuptime` | vim-startuptime |
 | 代码折叠 | `foldmethod=expr`：默认 `vim.treesitter.foldexpr()`，server 支持 `foldingRange` 时在 LspAttach 切到 `vim.lsp.foldexpr()`；`foldtext=""` 保留高亮，默认全展开 | nvim-ufo |
 | Undotree | `:packadd nvim.undotree`（`:Undotree`） | undotree |
+| 目录对比（项目副本） | `<leader>gC` → `:DirDiff a b`：封装 `nvim.difftool`，在新 tab 打开，结果进 quickfix。默认走外部 `diff -qrN -x`，`.git`/`node_modules`/`target`/`dist` 等目录整个跳过、不遍历；`:DirDiff!` 额外识别重命名，但 Lua 扫描会遍历所有目录，忽略项只从结果中过滤。小目录用 `<leader>gc`（codediff，逐字符 diff，但不支持 ignore 和重命名识别） | — |
 
 ## 三、用到的 snacks 模块（不另装插件）
 

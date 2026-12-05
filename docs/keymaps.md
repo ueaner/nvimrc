@@ -177,6 +177,8 @@ See `:help text-objects`, command usage rules `[command] [text object | motion]`
 | `<leader>gD` | Diff Staged          | n    | [codediff.nvim]   |
 | `<leader>gf` | File / Line History  | n, x | [codediff.nvim]   |
 | `<leader>gl` | Repo History         | n    | [codediff.nvim]   |
+| `<leader>gc` | Compare Directories (`:CodeDiff dir a b`) | n | [codediff.nvim] |
+| `<leader>gC` | Compare Directories (`:DirDiff a b` skips .git/node_modules/...; `:DirDiff!` also detects renames) | n | nvim.difftool |
 | `o` / `<CR>` | Open diff (CodeDiff list) | n | [codediff.nvim]   |
 | `<leader>gB` | Git Browse (open)    | n, x | [snacks.nvim]     |
 | `<leader>gY` | Git Browse (copy)    | n, x | [snacks.nvim]     |

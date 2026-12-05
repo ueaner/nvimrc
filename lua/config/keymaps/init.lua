@@ -161,6 +161,32 @@ end
 map("n", "<leader>gt", function() U.terminal({ "tig" }, { cwd = U.root.git(), esc_esc = false, border = "rounded" }) end, { desc = "Tig (root dir)" })
 map("n", "<leader>gT", function() U.terminal({ "tig" }, { esc_esc = false, border = "rounded" }) end, { desc = "Tig (cwd)" })
 
+-- directory diff with the built-in nvim.difftool (`<leader>gc` uses codediff instead); opens in a new tab,
+-- changed files go to quickfix (quicker.nvim).
+--   :DirDiff a b    fast: external `diff -qrN -x <name>` skips ignored dirs entirely; no rename detection
+--   :DirDiff! a b   detects renames, but the Lua scan walks every dir (ignored ones are only filtered from results)
+local dirdiff_ignore = { ".git", ".hg", ".svn", "node_modules", "target", "dist", "build", ".venv", "__pycache__", ".DS_Store" }
+vim.api.nvim_create_user_command("DirDiff", function(o)
+  if #o.fargs ~= 2 then
+    return vim.notify("Usage: DirDiff[!] <left> <right>", vim.log.levels.ERROR)
+  end
+  -- `diff -x` takes basename globs; the Lua scan matches a Vim regex against the relative path
+  local use_diff = not o.bang and vim.fn.executable("diff") == 1
+  local ignore = dirdiff_ignore
+  if not use_diff then
+    local names = vim.tbl_map(function(n) return (n:gsub("%.", "\\.")) end, dirdiff_ignore)
+    ignore = { [[\v(^|/)(]] .. table.concat(names, "|") .. [[)(/|$)]] }
+  end
+  vim.cmd.packadd("nvim.difftool")
+  vim.cmd.tabnew() -- difftool runs `:only`; keep the current layout in its own tab
+  require("difftool").open(vim.fn.expand(o.fargs[1]), vim.fn.expand(o.fargs[2]), {
+    method = use_diff and "diffr" or "builtin",
+    ignore = ignore,
+    rename = { detect = o.bang },
+  })
+end, { nargs = "+", bang = true, complete = "dir", desc = "Diff two directories (nvim.difftool), ! = detect renames" })
+map("n", "<leader>gC", ":DirDiff ", { desc = "Compare Directories (difftool)" })
+
 if vim.fn.executable("btm") == 1 then
   map("n", "<leader>vb", function() U.terminal({ "btm" }) end, { desc = "bottom" })
 elseif vim.fn.executable("btop") == 1 then
